@@ -24,7 +24,7 @@ const LINKS = [
   {
     label: "RESUME",
     handle: "DOWNLOAD PDF",
-    href: "/resume.pdf",
+    href: "/aman-ahmad-resume.pdf",
     icon: "📄",
     external: false,
     download: true,

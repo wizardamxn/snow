@@ -8,7 +8,7 @@ const LINKS = [
   { label: "amank225566@gmail.com", href: "mailto:amank225566@gmail.com" },
   { label: "GITHUB", href: "https://github.com/wizardamxn" },
   { label: "LINKEDIN", href: "https://linkedin.com/in/amanahmad1" },
-  { label: "RESUME (PDF)", href: "/resume.pdf" },
+  { label: "RESUME (PDF)", href: "/aman-ahmad-resume.pdf" },
 ];
 
 export default function HeroBanner() {

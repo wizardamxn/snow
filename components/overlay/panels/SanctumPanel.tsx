@@ -17,7 +17,7 @@ const LINKS = [
   { label: "GITHUB", handle: "@wizardamxn", href: "https://github.com/wizardamxn" },
   { label: "LINKEDIN", handle: "amanahmad1", href: "https://linkedin.com/in/amanahmad1" },
   { label: "EMAIL", handle: "amank225566", href: "mailto:amank225566@gmail.com" },
-  { label: "RESUME", handle: "DOWNLOAD PDF", href: "/resume.pdf" },
+  { label: "RESUME", handle: "DOWNLOAD PDF", href: "/aman-ahmad-resume.pdf" },
 ];
 
 /** Shared inline pixel box style */
@@ -128,7 +128,7 @@ export default function SanctumPanel({ onClose }: Props) {
               href={l.href}
               target={l.href.startsWith("mailto") || l.href.startsWith("/") ? "_self" : "_blank"}
               rel="noopener noreferrer"
-              onClick={l.href === "/resume.pdf" ? () => track("resume_download") : undefined}
+              onClick={l.href === "/aman-ahmad-resume.pdf" ? () => track("resume_download") : undefined}
               className="group flex items-center gap-2 px-3 py-2 font-pixel text-[7px] transition-colors"
               style={box()}
               onMouseEnter={(e) => {

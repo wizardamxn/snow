@@ -107,7 +107,7 @@ export default function ClassicResume() {
                 linkedin.com/in/amanahmad1
               </a>
               <span className="text-neutral-300 dark:text-neutral-700">·</span>
-              <a href="/resume.pdf" download onClick={() => track("resume_download")} className="font-medium text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400">
+              <a href="/aman-ahmad-resume.pdf" download onClick={() => track("resume_download")} className="font-medium text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400">
                 Download PDF
               </a>
             </div>
@@ -287,7 +287,7 @@ export default function ClassicResume() {
             <a href="https://linkedin.com/in/amanahmad1" target="_blank" rel="noopener noreferrer" className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
               LinkedIn
             </a>
-            <a href="/resume.pdf" download onClick={() => track("resume_download")} className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
+            <a href="/aman-ahmad-resume.pdf" download onClick={() => track("resume_download")} className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">
               Resume (PDF)
             </a>
             <Link href="/?play=1" className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100">

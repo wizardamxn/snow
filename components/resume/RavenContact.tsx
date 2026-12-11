@@ -40,7 +40,7 @@ export default function RavenContact() {
             LINKEDIN ↗
           </a>
           <a
-            href="/resume.pdf"
+            href="/aman-ahmad-resume.pdf"
             download
             onClick={() => track("resume_download")}
             className="font-pixel text-[7px] px-2.5 py-2"

@@ -50,7 +50,7 @@ const CONTACT = [
   "status: open to opportunities",
 ];
 
-const LS_OUTPUT = "about.txt  experience.log  projects.json  skills.json  contact.card  resume.pdf";
+const LS_OUTPUT = "about.txt  experience.log  projects.json  skills.json  contact.card  aman-ahmad-resume.pdf";
 
 const HELP = [
   "Available commands:",
@@ -137,9 +137,9 @@ export default function TerminalPanel({ onClose }: Props) {
         print(CONTACT);
         break;
       case "resume":
-        print(["Downloading resume.pdf..."]);
+        print(["Downloading aman-ahmad-resume.pdf..."]);
         track("resume_download");
-        window.open("/resume.pdf", "_blank");
+        window.open("/aman-ahmad-resume.pdf", "_blank");
         break;
       case "open": {
         const name = args.join(" ").toLowerCase();
