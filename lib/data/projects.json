@@ -83,16 +83,17 @@
   {
     "id": "warden",
     "title": "Warden",
-    "description": "Paste a YouTube lecture and get revision notes that follow the video as it plays, then flashcards and an OMR-style answer sheet built from the same lecture. Every card and question links back to the moment it came from. Built with AI pair-programming: I designed the pipeline and its checks.",
+    "description": "Paste any YouTube lecture and get revision notes that follow the video as it plays, then flashcards and a quiz built from the same lecture. Every card and question links back to the moment it came from. Built with AI pair-programming: I designed the pipeline and its checks.",
     "highlights": [
-      "The API and the worker never call each other: jobs live in Postgres, and each step (captions, notes, flashcards, quiz) is saved on its own, so a crash or retry only redoes what's missing and a lecture someone already made comes back with no AI call.",
+      "A Go API and a Go worker that never call each other: jobs live in Postgres, and each step (captions, notes, flashcards, quiz) is saved on its own, so a crash or retry only redoes what's missing and a lecture someone already made comes back with no AI call.",
       "Treats Gemini's output as untrusted: every timestamp must be a real transcript line and every quiz needs four distinct options and a real answer before students see it, with one retry if a check fails.",
-      "Next.js study screens: notes synced to the embedded YouTube player, focus mode, flip-card flashcards and an answer sheet scored like the real NEET paper.",
-      "Accounts, daily limits, NEET and General templates, a library and a Revise tab, with end-to-end tests in Playwright."
+      "Next.js study screens: notes synced to the embedded YouTube player, focus mode, flip-card flashcards and an answer sheet that scores as you go, in light and dark themes.",
+      "Accounts, daily limits, study templates, a library and a Revise tab, with end-to-end tests in Playwright."
     ],
     "image": "/warden.png",
     "repoUrl": "https://github.com/wizardamxn/warden",
     "technologies": [
+      "Go",
       "PostgreSQL",
       "Next.js",
       "React",
@@ -133,6 +134,81 @@
       "problem": "Asking a side question in an AI chat derails the main thread you were working in.",
       "build": "A side panel that reads the open chat and answers on the side, on-device or through hosted models, with a routed lookup/explain answer style.",
       "result": "Side questions that never pollute the main chat, free on-device answers, and nothing sent to the main chat without the user's say."
+    }
+  },
+  {
+    "id": "unscroll",
+    "title": "Unscroll",
+    "description": "An open-source Android app that blocks short-form feeds (YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Snapchat Spotlight) and puts you back on the app's home feed, while everything else in those apps keeps working.",
+    "highlights": [
+      "Uses Android's Accessibility Service (the API screen readers use) to read other apps' screens, cover a short-form feed with a \"Blocked\" card and press Back.",
+      "Block rules live in a JSON file, not code: when YouTube or Instagram rename a screen in an update, only the rules change. A built-in Inspector logs the hidden screen names to find the new ones.",
+      "Plain Kotlin with no runtime libraries and no internet permission; the blocking logic is unit-tested against fake screen trees, so rule mistakes show up without a phone.",
+      "A loop breaker sends you to the home screen if you keep going back in, and a soft lock timer stops you switching blocks off on impulse.",
+      "Signed v0.6.0 APK on GitHub Releases, with its own landing page."
+    ],
+    "image": "/unscroll.png",
+    "liveUrl": "https://dopadead.amanahmad.xyz",
+    "repoUrl": "https://github.com/wizardamxn/dopadead",
+    "technologies": [
+      "Kotlin",
+      "Android",
+      "Accessibility Service",
+      "JUnit"
+    ],
+    "tldr": {
+      "problem": "Shorts and Reels sit inside apps you need for other things, so deleting the app isn't an option.",
+      "build": "An Accessibility Service that matches each app's screen names against a rules file and backs out of short-form feeds only.",
+      "result": "Shorts, Reels and TikTok blocked while the rest of each app keeps working, in a 656 KB APK with no internet access."
+    }
+  },
+  {
+    "id": "kbsync",
+    "title": "kbsync",
+    "description": "A Windows tray app that mirrors the screen onto a keyboard's per-key RGB, turning a Cosmic Byte Phantom TKL into a tiny 16x6-pixel copy of the monitor. Rust against raw Win32, DXGI and HID: one ~360 KB exe at about 1% of one CPU core.",
+    "highlights": [
+      "Captures with DXGI Desktop Duplication and shrinks each frame on the GPU (GenerateMips down to ~60x33), so only ~8 KB is read back to the CPU instead of an 8 MB frame.",
+      "Reverse-engineered the keyboard's USB protocol from the vendor's WebHID configurator: a live-frame command that is shown at once without touching flash, used instead of the stored-colour command that writes flash on every call.",
+      "Skips frames where nothing changed, survives UAC prompts, the lock screen and resolution changes, and re-sends the last frame every 100 ms because the keyboard forgets live colours after a second.",
+      "Saves the keyboard's own lighting effect on first run and restores it on pause, quit, logoff and shutdown.",
+      "Measured on a 12-core laptop at 1080p: ~1–2 ms per frame, ~1% of one core, 0 failed USB sends in 700+."
+    ],
+    "image": "/kbsync.png",
+    "repoUrl": "https://github.com/wizardamxn/kbsync",
+    "technologies": [
+      "Rust",
+      "Win32",
+      "DXGI / Direct3D 11",
+      "USB HID"
+    ],
+    "tldr": {
+      "problem": "Per-key RGB keyboards only run canned effects; this one had no way to follow what's on screen.",
+      "build": "A Rust tray app that downsizes the screen on the GPU and streams 126 key colours over a reverse-engineered HID protocol.",
+      "result": "Screen-synced key lighting at ~30 fps for about 1% of one CPU core, without wearing out the keyboard's flash."
+    }
+  },
+  {
+    "id": "audiotoggle",
+    "title": "Audio Output Toggle",
+    "description": "A Windhawk mod for Windows: one hotkey (Ctrl+Win+Up by default) flips the default sound output between two devices, like speakers and headphones, and music, games and calls all move together.",
+    "highlights": [
+      "Sets the default device through Windows' undocumented IPolicyConfig COM interface, for all three audio roles (console, multimedia, communications), so every app follows the switch.",
+      "Runs inside Explorer as a Windhawk mod: a background thread owns the hotkey and waits on both its message queue and a stop event, so turning the mod off or changing its settings never leaves a stuck thread.",
+      "Devices are picked by part of their name as shown in Windows Sound settings, and the hotkey is configurable (any Ctrl/Alt/Shift/Win combination).",
+      "One C++ file with no dependencies beyond Windows itself."
+    ],
+    "image": "/audiotoggle.png",
+    "repoUrl": "https://github.com/wizardamxn/windhawk-audio-output-toggle",
+    "technologies": [
+      "C++",
+      "Win32",
+      "Core Audio (COM)",
+      "Windhawk"
+    ],
+    "tldr": {
+      "problem": "Switching between speakers and headphones on Windows takes several clicks through the sound menu.",
+      "build": "A Windhawk mod that registers a global hotkey and sets the default output for every audio role through Windows' COM audio APIs.",
+      "result": "One keypress moves all sound between two devices."
     }
   },
   {

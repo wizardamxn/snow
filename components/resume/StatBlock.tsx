@@ -1,7 +1,10 @@
+import experience from "@/lib/data/experience.json";
+import projects from "@/lib/data/projects.json";
+
 const STATS = [
   { label: "EXPERIENCE", value: "1 YR", fill: 0.5 },
-  { label: "GUILDS JOINED", value: "3", fill: 0.7 },
-  { label: "RELICS FORGED", value: "5", fill: 0.7 },
+  { label: "GUILDS JOINED", value: String(experience.length), fill: 0.7 },
+  { label: "RELICS FORGED", value: String(projects.length), fill: 0.7 },
   { label: "CLASS", value: "FULL-STACK", fill: 1 },
 ];
 
