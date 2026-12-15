@@ -212,6 +212,32 @@
     }
   },
   {
+    "id": "zedglass",
+    "title": "Zed Glass",
+    "description": "A build of the Zed code editor with an Apple-style liquid glass UI on Windows: the command palette, menus, popups and tooltips bend, frost and tint the code behind them, with a lit rim, inside a see-through frosted window. Built with AI pair-programming: I set the direction, judged every build and tuned the look.",
+    "highlights": [
+      "Added a glass background type to GPUI, Zed's GPU UI framework. Right before a glass panel is drawn, the Direct3D 11 renderer copies the frame drawn so far and builds its mip levels, so the shader can read a blurred backdrop cheaply.",
+      "An HLSL shader finds each pixel's distance to the panel's rounded edge, bends the backdrop through a convex rim, splits the colour channels slightly at the edge and adds a specular highlight lit from the top left.",
+      "Glass is kept to the floating layer (palette, menus, popovers, tooltips), as Apple's guidelines advise, so a frame costs only a few backdrop copies; tabs, bars and selected rows get a cheap gradient sheen and a lit edge instead.",
+      "The glass strength (bend, frost, tint, rim light) is read from a small config file and the colours from a custom theme, so the look can be tuned without a one-hour rebuild.",
+      "No local Rust toolchain: every build runs on a GitHub Actions Windows runner with a build cache, and the shader is compiled locally with Windows' own D3D compiler before pushing."
+    ],
+    "image": "/zedglass.png",
+    "repoUrl": "https://github.com/wizardamxn/zed-glass",
+    "technologies": [
+      "Rust",
+      "GPUI",
+      "Direct3D 11",
+      "HLSL",
+      "GitHub Actions"
+    ],
+    "tldr": {
+      "problem": "Zed's UI is flat, and its renderer never reads back what is behind a panel, so real glass was impossible.",
+      "build": "A backdrop snapshot in Zed's Direct3D renderer plus a refraction shader, exposed to the UI as a new glass background.",
+      "result": "Refracting, frosted glass on Zed's floating panels on Windows, tunable without a rebuild."
+    }
+  },
+  {
     "id": "pocketserver",
     "title": "Pocket Server",
     "description": "An Android phone turned into a production server: Termux runs the backends for Araxys, AVMG and Gutter plus their databases, published through a Cloudflare Tunnel, with push-to-deploy from GitHub.",
