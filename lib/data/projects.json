@@ -85,7 +85,7 @@
     "title": "Warden",
     "description": "Paste any YouTube lecture and get revision notes that follow the video as it plays, then flashcards and a quiz built from the same lecture. Every card and question links back to the moment it came from. Built with AI pair-programming: I designed the pipeline and its checks.",
     "highlights": [
-      "A Go API and a Go worker that never call each other: jobs live in Postgres, and each step (captions, notes, flashcards, quiz) is saved on its own, so a crash or retry only redoes what's missing and a lecture someone already made comes back with no AI call.",
+      "A NestJS API and a NestJS worker that never call each other: jobs live in Postgres, and each step (captions, notes, flashcards, quiz) is saved on its own, so a crash or retry only redoes what's missing and a lecture someone already made comes back with no AI call.",
       "Treats Gemini's output as untrusted: every timestamp must be a real transcript line and every quiz needs four distinct options and a real answer before students see it, with one retry if a check fails.",
       "Next.js study screens: notes synced to the embedded YouTube player, focus mode, flip-card flashcards and an answer sheet that scores as you go, in light and dark themes.",
       "Accounts, daily limits, study templates, a library and a Revise tab, with end-to-end tests in Playwright."
@@ -93,7 +93,7 @@
     "image": "/warden.png",
     "repoUrl": "https://github.com/wizardamxn/warden",
     "technologies": [
-      "Go",
+      "NestJS",
       "PostgreSQL",
       "Next.js",
       "React",
